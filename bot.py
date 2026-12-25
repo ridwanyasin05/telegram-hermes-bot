@@ -12,7 +12,7 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 def handle_message(message):
     try:
         response = client.models.generate_content(
-            model='gemini-2.5-flash',
+            model='gemini-1.5-flash',
             contents=message.text,
         )
         bot.reply_to(message, response.text)
