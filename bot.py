@@ -20,7 +20,11 @@ def handle_message(message):
         res = requests.post(url, headers=headers, json=data)
         res_json = res.json()
         
-        reply_text = res_json['candidates'][0]['content']['parts'][0]['text']
+        if "candidates" in res_json:
+            reply_text = res_json['candidates'][0]['content']['parts'][0]['text']
+        else:
+            reply_text = f"API Response Error: {res_json}"
+            
         bot.reply_to(message, reply_text)
     except Exception as e:
         bot.reply_to(message, f"Error: {str(e)}")
