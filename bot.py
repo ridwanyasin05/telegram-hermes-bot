@@ -8,8 +8,8 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 bot = telebot.TeleBot(TOKEN)
 genai.configure(api_key=***
 
-# Gunakan model gemini-1.5-flash yang stabil
-model = genai.GenerativeModel('gemini-1.5-flash')
+# Gunakan model gemini-2.5-flash
+model = genai.GenerativeModel('gemini-2.5-flash')
 
 @bot.message_handler(func=lambda message: True)
 def handle_message(message):
